@@ -1,0 +1,3351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TWOSTRONG — Stronger Together</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TWOSTRONG — Design System
+   Deep charcoal · Gold accents · Linear light
+═══════════════════════════════════════════ */
+:root {
+  --black:      #080808;
+  --charcoal:   #0f0f0f;
+  --surface:    #141414;
+  --surface2:   #1a1a1a;
+  --surface3:   #222222;
+  --gold:       #FFD700;
+  --gold2:      #FFC107;
+  --gold-dim:   rgba(255,215,0,0.15);
+  --gold-glow:  rgba(255,215,0,0.08);
+  --white:      #FFFFFF;
+  --offwhite:   #E8E8E8;
+  --muted:      #666666;
+  --muted2:     #444444;
+  --border:     rgba(255,215,0,0.12);
+  --border2:    rgba(255,215,0,0.25);
+  --line:       rgba(255,255,255,0.06);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+
+body {
+  background: var(--black);
+  color: var(--offwhite);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── CUSTOM CURSOR ── */
+body { cursor: none; }
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s ease, width 0.2s, height 0.2s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,215,0,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.15s ease, width 0.25s, height 0.25s, border-color 0.2s;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); }
+
+/* ══════════════════════════════
+   NAV
+══════════════════════════════ */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  height: 72px;
+  display: flex; align-items:center; justify-content:space-between;
+  padding: 0 3rem;
+  background: rgba(8,8,8,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+nav::after {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0; height:1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.3;
+}
+
+.nav-logo {
+  display: flex; align-items:center; gap:0.75rem;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 40px; height: 40px;
+  position: relative;
+  display: flex; align-items:center; justify-content:center;
+}
+.logo-t {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 2rem;
+  color: var(--gold);
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(255,215,0,0.4);
+}
+.logo-text {
+  display: flex; flex-direction:column; gap:0;
+}
+.logo-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 4px;
+  color: var(--white);
+  line-height: 1;
+}
+.logo-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.nav-links { display:flex; gap:2.5rem; list-style:none; align-items:center; }
+.nav-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content:'';
+  position:absolute; bottom:-4px; left:0; right:0; height:1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-actions { display:flex; gap:0.75rem; align-items:center; }
+.nav-btn-ghost {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--offwhite);
+  background: transparent;
+  border: 1px solid var(--border2);
+  padding: 0.5rem 1.2rem;
+  cursor: none;
+  transition: all 0.2s;
+}
+.nav-btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+.nav-btn-gold {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  border: none;
+  padding: 0.5rem 1.5rem;
+  cursor: none;
+  transition: all 0.2s;
+}
+.nav-btn-gold:hover { background: #ffe44d; box-shadow: 0 0 20px rgba(255,215,0,0.35); }
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items:center;
+  padding: 8rem 3rem 5rem;
+  overflow: hidden;
+}
+
+/* Linear light beams from image aesthetic */
+.hero-beams {
+  position:absolute; inset:0; pointer-events:none; overflow:hidden;
+}
+.beam {
+  position:absolute;
+  width:1px;
+  background: linear-gradient(180deg, transparent, rgba(255,215,0,0.6), transparent);
+  animation: beam-drop 4s ease-in-out infinite;
+  opacity: 0;
+}
+.beam:nth-child(1) { left:15%; height:60%; top:-10%; animation-delay:0s; }
+.beam:nth-child(2) { left:35%; height:80%; top:-20%; animation-delay:0.8s; }
+.beam:nth-child(3) { left:60%; height:50%; top:10%; animation-delay:1.6s; }
+.beam:nth-child(4) { left:80%; height:70%; top:-5%; animation-delay:2.4s; }
+.beam:nth-child(5) { left:90%; height:40%; top:20%; animation-delay:3.2s; }
+@keyframes beam-drop {
+  0%{opacity:0; transform:translateY(-20px)}
+  20%{opacity:1}
+  80%{opacity:0.3}
+  100%{opacity:0; transform:translateY(40px)}
+}
+
+.hero-bg-grid {
+  position:absolute; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,215,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,215,0,0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+.hero-vignette {
+  position:absolute; inset:0; pointer-events:none;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(8,8,8,0.85) 100%);
+}
+.hero-gold-glow {
+  position:absolute;
+  width:600px; height:400px;
+  background: radial-gradient(ellipse, rgba(255,215,0,0.06) 0%, transparent 70%);
+  top:20%; right:5%;
+  pointer-events:none;
+}
+
+.hero-content {
+  position:relative;
+  max-width: 780px;
+  z-index:2;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items:center; gap:0.75rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fade-up 0.7s ease forwards 0.2s;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content:'';
+  display:block;
+  height:1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+.hero-eyebrow::before { width:20px; }
+.hero-eyebrow::after { width:40px; }
+
+h1.hero-h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(4.5rem, 10vw, 9rem);
+  line-height: 0.88;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+  opacity: 0;
+  animation: fade-up 0.8s ease forwards 0.4s;
+}
+h1.hero-h1 em {
+  font-style: normal;
+  color: var(--gold);
+  text-shadow: 0 0 40px rgba(255,215,0,0.3);
+}
+
+.hero-sub {
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: rgba(232,232,232,0.7);
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fade-up 0.8s ease forwards 0.6s;
+}
+.hero-sub strong { color: var(--gold); font-weight: 600; }
+
+.hero-ctas {
+  display: flex; gap:1rem; flex-wrap:wrap;
+  opacity: 0;
+  animation: fade-up 0.8s ease forwards 0.8s;
+}
+.cta-primary {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  border: none;
+  padding: 1.1rem 2.5rem;
+  cursor: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.25s;
+  text-decoration: none;
+  display: inline-block;
+}
+.cta-primary::before {
+  content:'';
+  position:absolute; top:0; left:-100%; width:100%; height:100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transition: left 0.4s ease;
+}
+.cta-primary:hover { box-shadow: 0 0 30px rgba(255,215,0,0.5); transform:translateY(-2px); }
+.cta-primary:hover::before { left:100%; }
+
+.cta-secondary {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--offwhite);
+  background: transparent;
+  border: 1px solid rgba(232,232,232,0.25);
+  padding: 1.1rem 2.5rem;
+  cursor: none;
+  transition: all 0.25s;
+  text-decoration: none;
+  display: inline-block;
+}
+.cta-secondary:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+.hero-right {
+  position:absolute;
+  right:3rem; bottom:3rem; top:8rem;
+  width:340px;
+  display:flex; flex-direction:column; justify-content:center; gap:1rem;
+  z-index:2;
+  opacity:0;
+  animation: fade-left 0.9s ease forwards 1s;
+}
+.hero-pillar {
+  background: rgba(20,20,20,0.85);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--gold);
+  padding: 1.25rem 1.5rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.25s;
+  cursor: none;
+  position: relative;
+  overflow: hidden;
+}
+.hero-pillar::after {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, var(--gold-glow), transparent);
+  opacity:0;
+  transition: opacity 0.25s;
+}
+.hero-pillar:hover { border-color: var(--gold); transform:translateX(-4px); }
+.hero-pillar:hover::after { opacity:1; }
+.pillar-num {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+  opacity:0.7;
+}
+.pillar-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+.pillar-desc {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.5;
+  font-family: 'Barlow', sans-serif;
+}
+
+.hero-scroll {
+  position:absolute; bottom:2.5rem; left:3rem;
+  display:flex; align-items:center; gap:0.75rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+  z-index:2;
+  animation: fade-up 1s ease forwards 1.4s; opacity:0;
+}
+.scroll-line {
+  width:40px; height:1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  animation: scroll-pulse 2s ease-in-out infinite;
+}
+@keyframes scroll-pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+@keyframes fade-up {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fade-left {
+  from { opacity:0; transform:translateX(24px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+
+/* ══════════════════════════════
+   MARQUEE TICKER
+══════════════════════════════ */
+.ticker-wrap {
+  background: var(--gold);
+  padding: 0.65rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-block;
+  animation: ticker 30s linear infinite;
+}
+.ticker-item {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--black);
+  margin: 0 3rem;
+}
+.ticker-dot {
+  display: inline-block;
+  width: 5px; height: 5px;
+  background: rgba(0,0,0,0.35);
+  border-radius:50%;
+  vertical-align:middle;
+  margin: 0 1.5rem;
+}
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ══════════════════════════════
+   SECTION SHARED
+══════════════════════════════ */
+section { padding: 6rem 3rem; position:relative; }
+
+.sec-eyebrow {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.sec-eyebrow::before { content:'◆'; font-size:0.5rem; }
+
+.sec-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.5px;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+.sec-title .gold { color: var(--gold); }
+.sec-sub {
+  color: rgba(232,232,232,0.55);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  max-width: 500px;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+/* ══════════════════════════════
+   PRODUCTS
+══════════════════════════════ */
+#products { background: var(--charcoal); }
+
+.product-header {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  margin-bottom: 3rem;
+  flex-wrap: wrap; gap:1rem;
+}
+.product-filters { display:flex; gap:0.5rem; }
+.filter-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--muted2);
+  color: var(--muted);
+  padding: 0.45rem 1.1rem;
+  cursor: none;
+  transition: all 0.2s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.product-card {
+  background: var(--surface);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  cursor: none;
+}
+.product-card:hover { background: var(--surface2); }
+
+.product-card-inner { padding: 2rem; }
+
+.product-badge {
+  position:absolute; top:1.25rem; right:1.25rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+.badge-new { background: var(--gold); color: var(--black); }
+.badge-hot { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+.badge-lab { background: transparent; border: 1px solid #4ade80; color: #4ade80; }
+
+.product-cat {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  opacity: 0.8;
+}
+.product-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.45rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  line-height: 1.1;
+}
+.product-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.product-specs {
+  display:flex; gap:0.4rem; flex-wrap:wrap;
+  margin-bottom: 1.5rem;
+}
+.spec {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 1px;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--muted2);
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.product-footer {
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 1rem 2rem;
+  border-top: 1px solid var(--line);
+  background: rgba(0,0,0,0.3);
+}
+.product-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.product-price span {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-left:0.25rem;
+  font-family: 'Barlow', sans-serif;
+}
+.add-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 0.5rem 1.25rem;
+  cursor: none;
+  transition: all 0.2s;
+}
+.add-btn:hover { background: var(--gold); color: var(--black); box-shadow:0 0 20px rgba(255,215,0,0.3); }
+
+/* COA strip */
+.product-coa {
+  display:flex; align-items:center; gap:0.5rem;
+  padding: 0.6rem 2rem;
+  background: rgba(74,222,128,0.04);
+  border-top: 1px solid rgba(74,222,128,0.15);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 1.5px;
+  color: #4ade80;
+  text-transform: uppercase;
+  cursor: none;
+  transition: background 0.2s;
+}
+.product-coa:hover { background: rgba(74,222,128,0.08); }
+.coa-dot { width:6px; height:6px; background:#4ade80; border-radius:50%; flex-shrink:0; animation: coa-blink 2s infinite; }
+@keyframes coa-blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ══════════════════════════════
+   LAB TRANSPARENCY SECTION
+══════════════════════════════ */
+#lab {
+  background: var(--black);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.lab-layout { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+.lab-visual {
+  position:relative;
+  border: 1px solid var(--border2);
+  padding: 2.5rem;
+  background: var(--surface);
+}
+.lab-visual::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.lab-cert-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); }
+.cert-item {
+  background: var(--surface2);
+  padding:1.5rem;
+  display:flex; flex-direction:column; gap:0.5rem;
+  cursor:none; transition:background 0.2s;
+}
+.cert-item:hover { background: var(--surface3); }
+.cert-icon { font-size:1.5rem; margin-bottom:0.25rem; }
+.cert-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.cert-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing:1px;
+  color: var(--white);
+  text-transform: uppercase;
+}
+.cert-sub { font-size:0.7rem; color:var(--muted); line-height:1.4; }
+
+.lab-stats { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-top:2rem; }
+.lab-stat {
+  padding:1.5rem;
+  border:1px solid var(--border);
+  background: var(--surface);
+  position:relative; overflow:hidden;
+}
+.lab-stat::after {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0; height:2px;
+  background: var(--gold);
+  transform: scaleX(0); transform-origin:left;
+  transition: transform 0.4s ease;
+}
+.lab-stat:hover::after { transform:scaleX(1); }
+.lab-stat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 2.5rem;
+  color: var(--gold);
+  line-height:1;
+  letter-spacing:-1px;
+}
+.lab-stat-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-top:0.25rem;
+}
+
+/* ══════════════════════════════
+   THREE SPACES
+══════════════════════════════ */
+#spaces { background: var(--charcoal); }
+.spaces-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+.space-card {
+  background: var(--surface);
+  position:relative; overflow:hidden;
+  cursor:none;
+  transition: background 0.3s;
+  min-height: 420px;
+  display:flex; flex-direction:column;
+}
+.space-card:hover { background: var(--surface2); }
+.space-card-top {
+  flex:1;
+  padding:2.5rem 2rem;
+  position:relative;
+}
+.space-card-top::after {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, var(--gold-glow), transparent);
+  opacity:0;
+  transition:opacity 0.3s;
+}
+.space-card:hover .space-card-top::after { opacity:1; }
+.space-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight:900;
+  font-size: 5rem;
+  color: rgba(255,215,0,0.08);
+  line-height:1;
+  margin-bottom:0.5rem;
+  letter-spacing:-2px;
+}
+.space-icon { font-size:2rem; margin-bottom:1rem; }
+.space-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight:800;
+  font-size:1.6rem;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  color:var(--white);
+  margin-bottom:0.75rem;
+}
+.space-desc { font-size:0.82rem; color:var(--muted); line-height:1.65; font-weight:300; }
+.space-bullets { margin-top:1.25rem; display:flex; flex-direction:column; gap:0.4rem; }
+.space-bullet {
+  display:flex; align-items:center; gap:0.5rem;
+  font-family:'Share Tech Mono', monospace;
+  font-size:0.6rem;
+  letter-spacing:1.5px;
+  color:var(--offwhite);
+  text-transform:uppercase;
+}
+.space-bullet::before { content:'→'; color:var(--gold); font-size:0.6rem; flex-shrink:0; }
+.space-card-footer {
+  border-top:1px solid var(--line);
+  padding:1rem 2rem;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.space-cta {
+  font-family:'Barlow Condensed', sans-serif;
+  font-weight:700;
+  font-size:0.7rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--gold);
+  background:transparent; border:none;
+  cursor:none;
+  display:flex; align-items:center; gap:0.4rem;
+  transition:gap 0.2s;
+}
+.space-cta:hover { gap:0.75rem; }
+.space-tag {
+  font-family:'Share Tech Mono', monospace;
+  font-size:0.52rem;
+  letter-spacing:1px;
+  padding:0.2rem 0.6rem;
+  border:1px solid var(--border2);
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+/* ══════════════════════════════
+   AI CHAT
+══════════════════════════════ */
+#ai-chat { background:var(--black); }
+.chat-layout { display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; align-items:start; }
+.chat-widget {
+  background:var(--surface);
+  border:1px solid var(--border2);
+  position:sticky; top:85px;
+  overflow:hidden;
+}
+.chat-widget::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2), transparent);
+}
+.chat-hdr {
+  padding:1rem 1.25rem;
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:0.75rem;
+  background: var(--surface2);
+}
+.chat-av {
+  width:36px; height:36px;
+  background:var(--gold);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Barlow Condensed', sans-serif;
+  font-weight:900;
+  font-size:0.9rem;
+  color:var(--black);
+  letter-spacing:1px;
+}
+.chat-meta h4 {
+  font-family:'Barlow Condensed', sans-serif;
+  font-weight:700;
+  font-size:0.9rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--white);
+}
+.chat-meta p {
+  font-family:'Share Tech Mono', monospace;
+  font-size:0.58rem;
+  color:#4ade80;
+  display:flex; align-items:center; gap:0.3rem;
+  letter-spacing:1px;
+}
+.chat-meta p::before { content:'●'; font-size:0.45rem; }
+
+.chat-msgs {
+  height:380px; overflow-y:auto; padding:1.25rem;
+  display:flex; flex-direction:column; gap:0.9rem;
+  scrollbar-width:thin; scrollbar-color: var(--gold) transparent;
+}
+.msg { display:flex; flex-direction:column; gap:0.25rem; max-width:84%; }
+.msg.bot { align-self:flex-start; }
+.msg.user { align-self:flex-end; }
+.bubble { padding:0.7rem 1rem; font-size:0.82rem; line-height:1.6; }
+.msg.bot .bubble {
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--offwhite);
+  border-top-left-radius:0;
+}
+.msg.user .bubble {
+  background:var(--gold);
+  color:var(--black);
+  font-weight:500;
+  border-top-right-radius:0;
+}
+.mts {
+  font-family:'Share Tech Mono', monospace;
+  font-size:0.52rem;
+  color:var(--muted);
+  letter-spacing:1px;
+}
+.msg.user .mts { text-align:right; }
+
+.typing { display:none; align-self:flex-start; }
+.typing.show { display:flex; }
+.typing-inner { display:flex; gap:5px; padding:0.7rem 1rem; background:var(--surface2); border:1px solid var(--border); }
+.dot { width:6px; height:6px; background:var(--gold); border-radius:50%; animation:bop 1.2s infinite; }
+.dot:nth-child(2){animation-delay:.2s} .dot:nth-child(3){animation-delay:.4s}
+@keyframes bop {0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)}}
+
+.quick-btns {
+  padding:0.75rem 1.25rem;
+  border-top:1px solid var(--border);
+  display:flex; flex-wrap:wrap; gap:0.4rem;
+  background:var(--surface2);
+}
+.qb {
+  font-family:'Share Tech Mono', monospace;
+  font-size:0.58rem;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  background:transparent;
+  border:1px solid var(--border2);
+  color:var(--muted);
+  padding:0.3rem 0.75rem;
+  cursor:none;
+  transition:all 0.2s;
+}
+.qb:hover { border-color:var(--gold); color:var(--gold); }
+.chat-inp-row {
+  display:flex; gap:0; border-top:1px solid var(--border);
+}
+.chat-inp {
+  flex:1;
+  background:var(--surface2);
+  border:none;
+  color:var(--offwhite);
+  padding:0.8rem 1rem;
+  font-family:'Barlow', sans-serif;
+  font-size:0.82rem;
+  outline:none;
+  border-right:1px solid var(--border);
+}
+.chat-inp::placeholder { color:var(--muted2); }
+.chat-send {
+  background:var(--gold);
+  border:none;
+  color:var(--black);
+  padding:0.8rem 1.25rem;
+  font-family:'Barlow Condensed', sans-serif;
+  font-weight:800;
+  font-size:0.7rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  cursor:none;
+  transition:background 0.2s;
+}
+.chat-send:hover { background:#ffe44d; }
+
+/* ══════════════════════════════
+   TESTIMONIALS
+══════════════════════════════ */
+#testimonials { background:var(--charcoal); }
+.testi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); }
+.testi {
+  background:var(--surface);
+  padding:2rem;
+  position:relative; overflow:hidden;
+  transition:background 0.25s;
+}
+.testi:hover { background:var(--surface2); }
+.testi-stars { font-size:0.7rem; letter-spacing:3px; color:var(--gold); margin-bottom:1.25rem; }
+.testi-quote {
+  font-size:0.88rem; line-height:1.75;
+  color:rgba(232,232,232,0.8);
+  font-style:italic;
+  margin-bottom:1.5rem;
+  font-weight:300;
+}
+.testi-author { display:flex; align-items:center; gap:0.75rem; }
+.testi-av {
+  width:38px; height:38px;
+  background:rgba(255,215,0,0.1);
+  border:1px solid rgba(255,215,0,0.3);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Barlow Condensed', sans-serif;
+  font-weight:800;
+  font-size:0.9rem;
+  color:var(--gold);
+  letter-spacing:1px;
+}
+.testi-name { font-family:'Barlow Condensed', sans-serif; font-weight:700; font-size:0.9rem; letter-spacing:1px; color:var(--white); text-transform:uppercase; }
+.testi-loc { font-size:0.68rem; color:var(--muted); margin-top:0.1rem; font-family:'Share Tech Mono', monospace; letter-spacing:1px; }
+.testi-brand {
+  position:absolute; top:2rem; right:2rem;
+  font-family:'Share Tech Mono', monospace;
+  font-size:0.52rem;
+  letter-spacing:1px;
+  padding:0.2rem 0.6rem;
+  border:1px solid var(--border2);
+  color:var(--gold);
+  text-transform:uppercase;
+  opacity:0.6;
+}
+
+/* ══════════════════════════════
+   SOCIAL / ADS
+══════════════════════════════ */
+#social { background:var(--black); }
+.social-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+.social-card { background:var(--surface); padding:2rem; position:relative; overflow:hidden; transition:background 0.25s; }
+.social-card:hover { background:var(--surface2); }
+.social-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; }
+.social-card.fb::before { background:#1877f2; }
+.social-card.ig::before { background:linear-gradient(90deg,#f58529,#dd2a7b,#515bd4); }
+.social-card.tt::before { background:linear-gradient(90deg,#ff0050,#00f2ea); }
+.social-plat { font-family:'Barlow Condensed', sans-serif; font-weight:800; font-size:1.2rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:0.75rem; }
+.social-plat.fb { color:#4d9dff; }
+.social-plat.ig { color:#f472b6; }
+.social-plat.tt { color:#f87171; }
+.social-card p { color:var(--muted); font-size:0.82rem; line-height:1.6; margin-bottom:1.5rem; font-weight:300; }
+.soc-list { list-style:none; }
+.soc-list li {
+  font-size:0.78rem; color:var(--offwhite);
+  padding:0.4rem 0; border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:0.6rem;
+}
+.soc-list li::before { content:'→'; color:var(--gold); font-size:0.6rem; font-family:'Share Tech Mono', monospace; flex-shrink:0; }
+
+/* ══════════════════════════════
+   CTA BANNER
+══════════════════════════════ */
+.cta-banner {
+  padding:5rem 3rem;
+  background:var(--surface);
+  text-align:center;
+  position:relative; overflow:hidden;
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+}
+.cta-banner::before {
+  content:'STRONGER TOGETHER';
+  position:absolute;
+  font-family:'Barlow Condensed', sans-serif;
+  font-weight:900;
+  font-size:12rem;
+  color:rgba(255,215,0,0.025);
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  white-space:nowrap;
+  pointer-events:none;
+  letter-spacing:5px;
+}
+.cta-banner h2 {
+  font-family:'Barlow Condensed', sans-serif;
+  font-weight:900;
+  font-size:clamp(2.5rem,6vw,5rem);
+  text-transform:uppercase;
+  letter-spacing:-1px;
+  color:var(--white);
+  margin-bottom:0.75rem;
+  position:relative;
+}
+.cta-banner h2 em { font-style:normal; color:var(--gold); }
+.cta-banner p { color:rgba(232,232,232,0.55); font-size:1rem; margin-bottom:2.5rem; position:relative; font-weight:300; }
+.cta-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; position:relative; }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  background:var(--charcoal);
+  border-top:1px solid var(--border);
+  padding:3.5rem 3rem;
+}
+.footer-top {
+  display:grid; grid-template-columns:2.5fr 1fr 1fr 1fr;
+  gap:3rem; margin-bottom:3rem;
+}
+.footer-brand-logo {
+  display:flex; align-items:center; gap:0.75rem;
+  margin-bottom:1rem;
+}
+.footer-brand p { color:var(--muted); font-size:0.83rem; line-height:1.65; max-width:280px; font-weight:300; }
+.footer-col h5 {
+  font-family:'Share Tech Mono', monospace;
+  font-size:0.6rem; letter-spacing:3px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:1rem;
+}
+.footer-col ul { list-style:none; }
+.footer-col ul li { margin-bottom:0.5rem; }
+.footer-col ul li a { color:var(--muted); text-decoration:none; font-size:0.82rem; transition:color 0.2s; font-weight:300; }
+.footer-col ul li a:hover { color:var(--offwhite); }
+.footer-bottom {
+  border-top:1px solid var(--line);
+  padding-top:1.5rem;
+  display:flex; justify-content:space-between; align-items:center;
+  flex-wrap:wrap; gap:1rem;
+}
+.footer-bottom p { color:var(--muted2); font-size:0.7rem; font-family:'Share Tech Mono', monospace; letter-spacing:1px; }
+.soc-icons { display:flex; gap:0.6rem; }
+.soc-icon {
+  width:32px; height:32px;
+  border:1px solid var(--border2);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted);
+  text-decoration:none;
+  font-family:'Share Tech Mono', monospace;
+  font-size:0.55rem;
+  transition:all 0.2s;
+}
+.soc-icon:hover { border-color:var(--gold); color:var(--gold); background:var(--gold-glow); }
+
+/* TOAST */
+.toast {
+  position:fixed; bottom:5.5rem; right:2rem; z-index:9999;
+  background:var(--surface2);
+  border:1px solid var(--gold);
+  padding:0.75rem 1.25rem;
+  font-family:'Share Tech Mono', monospace;
+  font-size:0.65rem;
+  letter-spacing:1px;
+  color:var(--gold);
+  transform:translateX(200%);
+  transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 0 20px rgba(255,215,0,0.2);
+  text-transform:uppercase;
+}
+.toast.show { transform:translateX(0); }
+
+/* FAB */
+.fab {
+  position:fixed; bottom:2rem; right:2rem; z-index:999;
+  width:54px; height:54px;
+  background:var(--gold);
+  border:none; cursor:none;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem;
+  transition:all 0.25s;
+  box-shadow:0 4px 24px rgba(255,215,0,0.35);
+}
+.fab:hover { transform:scale(1.08); box-shadow:0 8px 32px rgba(255,215,0,0.5); background:#ffe44d; }
+.fab-ring {
+  position:absolute; inset:0;
+  border:2px solid rgba(255,215,0,0.5);
+  animation:fab-ring 2.5s ease-out infinite;
+}
+@keyframes fab-ring { 0%{transform:scale(1);opacity:0.8} 100%{transform:scale(1.7);opacity:0} }
+
+/* MOBILE */
+@media(max-width:900px){
+  nav { padding:0 1.25rem; }
+  .nav-links { display:none; }
+  section { padding:4rem 1.5rem; }
+  .hero { padding:7rem 1.5rem 5rem; }
+  .hero-right { display:none; }
+  .hero-stats { position:static; margin-top:2.5rem; }
+  .lab-layout, .chat-layout { grid-template-columns:1fr; }
+  .spaces-grid, .social-grid { grid-template-columns:1fr; }
+  .footer-top { grid-template-columns:1fr 1fr; }
+}
+
+/* ═══════════════════════════════════════════
+   LAUNCH MODE — ACTIVE / COMING SOON STYLES
+═══════════════════════════════════════════ */
+
+/* ── NAV ACTIVE SHOP LINK ── */
+.nav-active {
+  color: var(--gold) !important;
+  font-weight: 700 !important;
+}
+.nav-active::after {
+  transform: scaleX(1) !important;
+}
+.nav-active::before {
+  content: '';
+  position: absolute;
+  top: -4px; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(255,215,0,0.5);
+}
+
+/* ── NAV LOCKED (coming soon) ── */
+.nav-cs-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.nav-locked {
+  color: var(--muted2) !important;
+  cursor: not-allowed !important;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.nav-cs-badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.45rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(255,215,0,0.3);
+  padding: 0.18rem 0.4rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+  background: rgba(255,215,0,0.04);
+}
+.nav-cs-wrap:hover .nav-cs-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+.nav-cs-wrap:hover .nav-locked {
+  opacity: 0.65;
+}
+
+/* ── HERO PILLAR — ACTIVE ── */
+.hero-pillar-active {
+  border-color: rgba(255,215,0,0.4) !important;
+  border-left-color: var(--gold) !important;
+  background: rgba(255,215,0,0.05) !important;
+}
+.pillar-live-badge {
+  display: inline-block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 2px;
+  color: #4ade80;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+}
+
+/* ── HERO PILLAR — LOCKED ── */
+.hero-pillar-locked {
+  opacity: 0.4;
+  pointer-events: none;
+  position: relative;
+  overflow: hidden;
+}
+.pillar-cs-overlay {
+  position: absolute; inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8,8,8,0.55);
+  backdrop-filter: blur(1px);
+  z-index: 2;
+}
+.pillar-cs-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,215,0,0.6);
+  text-align: center;
+  line-height: 1.4;
+  border: 1px solid rgba(255,215,0,0.2);
+  padding: 0.4rem 0.9rem;
+}
+.pillar-cs-text small {
+  display: block;
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  opacity: 0.7;
+  margin-top: 0.15rem;
+}
+
+/* ── SPACE CARD — ACTIVE (01) ── */
+.space-card-active {
+  border-top: 2px solid var(--gold) !important;
+}
+.space-card-active .space-card-top::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,215,0,0.04), transparent 60%);
+  pointer-events: none;
+}
+.space-live-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #4ade80;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.space-cta-active {
+  color: var(--gold) !important;
+  font-weight: 800 !important;
+  border: none !important;
+  background: transparent !important;
+}
+.space-cta-active:hover {
+  gap: 0.75rem;
+  color: var(--white) !important;
+}
+.space-tag-live {
+  color: #4ade80 !important;
+  border-color: rgba(74,222,128,0.3) !important;
+}
+
+/* ── SPACE CARD — LOCKED (02, 03) ── */
+.space-card-locked {
+  pointer-events: none;
+  cursor: not-allowed;
+  position: relative;
+}
+.space-card-locked .space-card-top,
+.space-card-locked .space-card-footer {
+  filter: grayscale(0.7);
+  opacity: 0.45;
+}
+.space-cs-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8,8,8,0.55);
+  backdrop-filter: blur(2px);
+  pointer-events: none;
+}
+.space-cs-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.space-cs-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,215,0,0.5), transparent);
+}
+.space-cs-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: rgba(255,215,0,0.75);
+  text-shadow: 0 0 20px rgba(255,215,0,0.2);
+  white-space: nowrap;
+}
+.space-cs-date {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,215,0,0.45);
+  white-space: nowrap;
+}
+
+/* ── PRODUCT "ADD TO CART" — checkout-ready pulse on hover ── */
+.add-btn:hover {
+  box-shadow: 0 0 0 2px rgba(255,215,0,0.3), 0 4px 20px rgba(255,215,0,0.25) !important;
+}
+
+/* ── CHECKOUT MODAL ── */
+.checkout-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 9990;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+.checkout-backdrop.open { opacity: 1; pointer-events: all; }
+.checkout-modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  max-width: 560px; width: 100%;
+  position: relative;
+  transform: translateY(20px) scale(0.98);
+  transition: transform 0.3s cubic-bezier(0.34,1.3,0.64,1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.checkout-backdrop.open .checkout-modal { transform: translateY(0) scale(1); }
+.checkout-modal::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2), transparent);
+}
+.co-hdr {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface2);
+}
+.co-hdr-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.co-close {
+  background: transparent; border: 1px solid var(--border2);
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); cursor: none; transition: all 0.2s;
+  font-size: 1rem; line-height: 1;
+}
+.co-close:hover { border-color: var(--gold); color: var(--gold); }
+.co-body { padding: 1.5rem 2rem; }
+.co-product-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 0; border-bottom: 1px solid var(--border);
+}
+.co-product-info { display: flex; flex-direction: column; gap: 0.2rem; }
+.co-product-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1rem; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--white);
+}
+.co-product-meta {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.55rem; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase;
+}
+.co-qty-row { display: flex; align-items: center; gap: 0.5rem; }
+.co-qty-btn {
+  width: 28px; height: 28px;
+  background: var(--surface3); border: 1px solid var(--border2);
+  color: var(--offwhite); font-size: 1rem; line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  cursor: none; transition: all 0.15s; font-weight: 700;
+}
+.co-qty-btn:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
+.co-qty-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1.1rem; color: var(--white);
+  min-width: 20px; text-align: center;
+}
+.co-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 1.1rem;
+  color: var(--gold); letter-spacing: 0.5px;
+}
+.co-coa-note {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 0.9rem; margin: 1rem 0;
+  background: rgba(74,222,128,0.04);
+  border: 1px solid rgba(74,222,128,0.15);
+  border-left: 2px solid #4ade80;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 1px; color: #4ade80; text-transform: uppercase;
+}
+.co-totals { padding: 1rem 0; }
+.co-total-row {
+  display: flex; justify-content: space-between;
+  padding: 0.35rem 0; font-size: 0.85rem; color: var(--muted);
+}
+.co-total-row.grand {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; font-size: 1.2rem; letter-spacing: 0.5px;
+  color: var(--white); border-top: 1px solid var(--border);
+  padding-top: 0.75rem; margin-top: 0.35rem;
+}
+.co-total-row.grand span:last-child { color: var(--gold); }
+.co-form { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.25rem; }
+.co-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.co-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.3rem; display: block;
+}
+.co-input {
+  width: 100%;
+  background: var(--surface2); border: 1px solid var(--border);
+  color: var(--offwhite); padding: 0.7rem 0.9rem;
+  font-family: 'Barlow', sans-serif; font-size: 0.83rem;
+  outline: none; transition: border-color 0.2s;
+}
+.co-input:focus { border-color: var(--gold); }
+.co-input::placeholder { color: var(--muted2); }
+.co-footer { padding: 0 2rem 1.5rem; }
+.co-submit {
+  width: 100%;
+  background: var(--gold); border: none; color: var(--black);
+  padding: 1rem; font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; font-size: 0.9rem; letter-spacing: 3px;
+  text-transform: uppercase; cursor: none; transition: all 0.2s;
+  position: relative; overflow: hidden;
+}
+.co-submit::before {
+  content: '';
+  position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.4s ease;
+}
+.co-submit:hover { background: #ffe44d; box-shadow: 0 0 30px rgba(255,215,0,0.4); }
+.co-submit:hover::before { left: 100%; }
+.co-disclaimer {
+  margin: 0.75rem 2rem 0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.52rem; letter-spacing: 1px; color: var(--muted2);
+  text-align: center; line-height: 1.6; text-transform: uppercase;
+}
+
+/* ── ORDER SUCCESS ── */
+.co-success {
+  display: none;
+  flex-direction: column; align-items: center;
+  padding: 3rem 2rem; text-align: center; gap: 1rem;
+}
+.co-success.show { display: flex; }
+.co-success-icon { font-size: 3rem; }
+.co-success-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900; font-size: 2rem; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold);
+}
+.co-success-sub { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+.co-success-ref {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 2px; color: var(--muted);
+  text-transform: uppercase;
+}
+
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon"><span class="logo-t">T</span></div>
+    <div class="logo-text">
+      <span class="logo-name">TWOSTRONG</span>
+      <span class="logo-tag">Stronger Together</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products" class="nav-active">Shop</a></li>
+    <li class="nav-cs-wrap">
+      <a href="#" onclick="return false;" class="nav-locked">Lab Certs</a>
+      <span class="nav-cs-badge">Coming Soon</span>
+    </li>
+    <li class="nav-cs-wrap">
+      <a href="#" onclick="return false;" class="nav-locked">The Spaces</a>
+      <span class="nav-cs-badge">Coming Soon</span>
+    </li>
+    <li class="nav-cs-wrap">
+      <a href="#" onclick="return false;" class="nav-locked">AI Agent</a>
+      <span class="nav-cs-badge">Coming Soon</span>
+    </li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-btn-ghost">Log In</button>
+    <button class="nav-btn-gold" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-beams">
+    <div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div><div class="beam"></div>
+  </div>
+  <div class="hero-bg-grid"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-gold-glow"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Performance Supplements · Peptides · SA</div>
+    <h1 class="hero-h1">
+      STRONGER<br>
+      <em>TOGETHER</em><br>
+      <span style="font-size:0.55em; letter-spacing:3px; color:rgba(232,232,232,0.5);">PERFORM. RECOVER. REPEAT.</span>
+    </h1>
+    <p class="hero-sub">
+      <strong>Platinum Peptides by UPA Anabolics</strong>, Naked Creatine and SALT hydration — curated for South African athletes who demand pharmaceutical-grade performance. Now live online.
+    </p>
+    <div class="hero-ctas">
+      <a href="#products" class="cta-primary">Shop Performance Stacks</a>
+      <a href="#products" class="cta-secondary">View All Products</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-pillar hero-pillar-active">
+      <p class="pillar-num">// 01</p>
+      <p class="pillar-title">Supplement Shop</p>
+      <p class="pillar-desc">Platinum Peptides, Naked Creatine and SALT — live online now. Pharmaceutical grade. CoA verified.</p>
+      <span class="pillar-live-badge">● LIVE NOW</span>
+    </div>
+    <div class="hero-pillar hero-pillar-locked">
+      <div class="pillar-cs-overlay">
+        <span class="pillar-cs-text">COMING SOON<br><small>SUMMER 2026</small></span>
+      </div>
+      <p class="pillar-num">// 02</p>
+      <p class="pillar-title">Posing Room</p>
+      <p class="pillar-desc">Private. Dark. Focused. Built for confidence. Made for champions.</p>
+    </div>
+    <div class="hero-pillar hero-pillar-locked">
+      <div class="pillar-cs-overlay">
+        <span class="pillar-cs-text">COMING SOON<br><small>SUMMER 2026</small></span>
+      </div>
+      <p class="pillar-num">// 03</p>
+      <p class="pillar-title">Physio Room</p>
+      <p class="pillar-desc">Recover. Rehab. Perform. Professional care. Move better. Feel stronger.</p>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">Platinum Peptides</span><span class="ticker-dot"></span>
+    <span class="ticker-item">UPA Anabolics</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Naked Creatine</span><span class="ticker-dot"></span>
+    <span class="ticker-item">SALT Hydration</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Stronger Together</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Lab Verified</span><span class="ticker-dot"></span>
+    <span class="ticker-item">South African</span><span class="ticker-dot"></span>
+    <span class="ticker-item">48H Dispatch</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Platinum Peptides</span><span class="ticker-dot"></span>
+    <span class="ticker-item">UPA Anabolics</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Naked Creatine</span><span class="ticker-dot"></span>
+    <span class="ticker-item">SALT Hydration</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Stronger Together</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Lab Verified</span><span class="ticker-dot"></span>
+    <span class="ticker-item">South African</span><span class="ticker-dot"></span>
+    <span class="ticker-item">48H Dispatch</span><span class="ticker-dot"></span>
+  </div>
+</div>
+
+<!-- ══ PRODUCTS ══ -->
+<section id="products">
+  <div class="product-header">
+    <div>
+      <p class="sec-eyebrow">Product Range</p>
+      <h2 class="sec-title">PERFORMANCE<br><span class="gold">ENGINEERED</span></h2>
+      <p class="sec-sub">Every product sourced from verified, pharmaceutical-grade suppliers. Third-party CoA available on every batch.</p>
+    </div>
+    <div class="product-filters">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Peptides</button>
+      <button class="filter-btn">Creatine</button>
+      <button class="filter-btn">Hydration</button>
+      <button class="filter-btn">Stacks</button>
+    </div>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- CARD 1 -->
+    <div class="product-card">
+      <div class="product-card-inner">
+        <span class="product-badge badge-hot">Best Seller</span>
+        <p class="product-cat">Peptides · UPA Anabolics</p>
+        <h3 class="product-name">BPC-157<br>Platinum</h3>
+        <p class="product-sub">5mg vial · Lyophilised powder · Pharmaceutical purity</p>
+        <div class="product-specs">
+          <span class="spec">5mg / vial</span>
+          <span class="spec">≥99% purity</span>
+          <span class="spec">Cold-chain</span>
+          <span class="spec">CoA verified</span>
+        </div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">R 890 <span>/ vial</span></div>
+        <button class="add-btn" onclick="addCart('BPC-157 Platinum')">Add to Cart</button>
+      </div>
+      <div class="product-coa">
+        <div class="coa-dot"></div>
+        CoA verified · Batch #PT-2024-0112 · View Certificate
+      </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="product-card">
+      <div class="product-card-inner">
+        <span class="product-badge badge-lab">Lab Tested</span>
+        <p class="product-cat">Peptides · UPA Anabolics</p>
+        <h3 class="product-name">TB-500<br>Platinum</h3>
+        <p class="product-sub">10mg vial · Lyophilised powder · Ultra pure</p>
+        <div class="product-specs">
+          <span class="spec">10mg / vial</span>
+          <span class="spec">≥98% purity</span>
+          <span class="spec">Cold-chain</span>
+          <span class="spec">CoA verified</span>
+        </div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">R 1,200 <span>/ vial</span></div>
+        <button class="add-btn" onclick="addCart('TB-500 Platinum')">Add to Cart</button>
+      </div>
+      <div class="product-coa">
+        <div class="coa-dot"></div>
+        CoA verified · Batch #PT-2024-0089 · View Certificate
+      </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="product-card">
+      <div class="product-card-inner">
+        <span class="product-badge badge-new">New</span>
+        <p class="product-cat">Peptides · UPA Anabolics</p>
+        <h3 class="product-name">BPC + TB<br>Stack</h3>
+        <p class="product-sub">Combo kit · BPC-157 5mg + TB-500 10mg · Save R 280</p>
+        <div class="product-specs">
+          <span class="spec">2 vials</span>
+          <span class="spec">Save R 280</span>
+          <span class="spec">Protocol guide</span>
+          <span class="spec">CoA both</span>
+        </div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">R 1,810 <span>/ kit</span></div>
+        <button class="add-btn" onclick="addCart('BPC + TB Stack')">Add to Cart</button>
+      </div>
+      <div class="product-coa">
+        <div class="coa-dot"></div>
+        Dual CoA verified · View both certificates
+      </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="product-card">
+      <div class="product-card-inner">
+        <p class="product-cat">Creatine · Naked Nutrition</p>
+        <h3 class="product-name">Naked<br>Creatine</h3>
+        <p class="product-sub">500g · Pure monohydrate · Zero fillers · Micronised</p>
+        <div class="product-specs">
+          <span class="spec">500g</span>
+          <span class="spec">100 servings</span>
+          <span class="spec">Unflavoured</span>
+          <span class="spec">No fillers</span>
+        </div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">R 420 <span>/ 500g</span></div>
+        <button class="add-btn" onclick="addCart('Naked Creatine')">Add to Cart</button>
+      </div>
+      <div class="product-coa">
+        <div class="coa-dot"></div>
+        CoA verified · Batch #NC-2024-0231 · View Certificate
+      </div>
+    </div>
+
+    <!-- CARD 5 -->
+    <div class="product-card">
+      <div class="product-card-inner">
+        <span class="product-badge badge-hot">SA Fav</span>
+        <p class="product-cat">Hydration · SALT</p>
+        <h3 class="product-name">SALT<br>Hydration</h3>
+        <p class="product-sub">30 sachets · Optimal Na:K:Mg · Zero sugar · Clean label</p>
+        <div class="product-specs">
+          <span class="spec">30 sachets</span>
+          <span class="spec">Zero sugar</span>
+          <span class="spec">No fillers</span>
+          <span class="spec">Tropical / Lemon</span>
+        </div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">R 320 <span>/ box</span></div>
+        <button class="add-btn" onclick="addCart('SALT Hydration')">Add to Cart</button>
+      </div>
+      <div class="product-coa">
+        <div class="coa-dot"></div>
+        CoA verified · Batch #SH-2024-0445 · View Certificate
+      </div>
+    </div>
+
+    <!-- CARD 6 — ULTIMATE STACK -->
+    <div class="product-card" style="background:var(--surface2); border:1px solid rgba(255,215,0,0.2);">
+      <div class="product-card-inner">
+        <span class="product-badge badge-new" style="background:transparent; border:1px solid var(--gold); color:var(--gold);">Ultimate</span>
+        <p class="product-cat">Full Stack · All Brands</p>
+        <h3 class="product-name">TWOSTRONG<br>Ultimate Stack</h3>
+        <p class="product-sub">BPC-157 + TB-500 + Naked Creatine + SALT × 2 — complete protocol</p>
+        <div class="product-specs">
+          <span class="spec">4 products</span>
+          <span class="spec">Save R 490</span>
+          <span class="spec">AI protocol</span>
+          <span class="spec">All CoAs</span>
+        </div>
+      </div>
+      <div class="product-footer">
+        <div class="product-price">R 2,440 <span>/ kit</span></div>
+        <button class="add-btn" style="border-color:var(--gold); background:rgba(255,215,0,0.08);" onclick="addCart('Ultimate Stack')">Add to Cart</button>
+      </div>
+      <div class="product-coa">
+        <div class="coa-dot"></div>
+        Full transparency · All 4 batch CoAs included · AI-guided protocol
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ LAB TRANSPARENCY ══ -->
+<section id="lab">
+  <div class="lab-layout">
+    <div>
+      <p class="sec-eyebrow">Clinical Trust</p>
+      <h2 class="sec-title">FULL LAB<br><span class="gold">TRANSPARENCY</span></h2>
+      <p class="sec-sub">Every batch we stock comes with a Certificate of Analysis from an independent third-party laboratory. No guesswork. No excuses.</p>
+
+      <div class="lab-stats">
+        <div class="lab-stat">
+          <div class="lab-stat-num">99.9%</div>
+          <div class="lab-stat-label">Min purity grade</div>
+        </div>
+        <div class="lab-stat">
+          <div class="lab-stat-num">100%</div>
+          <div class="lab-stat-label">Batches tested</div>
+        </div>
+        <div class="lab-stat">
+          <div class="lab-stat-num">3rd</div>
+          <div class="lab-stat-label">Party verified</div>
+        </div>
+        <div class="lab-stat">
+          <div class="lab-stat-num">48H</div>
+          <div class="lab-stat-label">Cold-chain dispatch</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-visual">
+      <div class="lab-cert-grid">
+        <div class="cert-item">
+          <div class="cert-icon">🔬</div>
+          <div class="cert-label">HPLC Analysis</div>
+          <div class="cert-val">≥99% Purity</div>
+          <div class="cert-sub">High-performance liquid chromatography on every vial batch</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">🧫</div>
+          <div class="cert-label">Sterility Test</div>
+          <div class="cert-val">USP Standards</div>
+          <div class="cert-sub">Full sterility and endotoxin testing to USP 71 compliance</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">⚗️</div>
+          <div class="cert-label">Mass Spec</div>
+          <div class="cert-val">Confirmed ID</div>
+          <div class="cert-sub">MS/MS confirmation of molecular identity on all peptides</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">📋</div>
+          <div class="cert-label">CoA Download</div>
+          <div class="cert-val">Per Batch</div>
+          <div class="cert-sub">Scan QR on packaging or download directly from product page</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ THREE SPACES ══ -->
+<section id="spaces">
+  <p class="sec-eyebrow">Physical Locations</p>
+  <h2 class="sec-title">THREE SPACES.<br><span class="gold">ONE DESTINATION.</span></h2>
+  <p class="sec-sub">The online store is live now. Physical spaces opening Summer 2026.</p>
+
+  <div class="spaces-grid">
+
+    <!-- 01 ACTIVE -->
+    <div class="space-card space-card-active">
+      <div class="space-card-top">
+        <div class="space-num">01</div>
+        <div class="space-icon">💊</div>
+        <div class="space-live-tag">● LIVE NOW — SHOP ONLINE</div>
+        <h3 class="space-title">Supplement Shop</h3>
+        <p class="space-desc">Your go-to for pharmaceutical-grade performance supplements. Curated brands, real science, CoA-verified on every batch.</p>
+        <div class="space-bullets">
+          <span class="space-bullet">Platinum Peptides by UPA</span>
+          <span class="space-bullet">Naked Creatine</span>
+          <span class="space-bullet">SALT Hydration</span>
+          <span class="space-bullet">Expert protocol advice</span>
+        </div>
+      </div>
+      <div class="space-card-footer">
+        <button class="space-cta space-cta-active" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Now <span>→</span></button>
+        <span class="space-tag space-tag-live">In-store &amp; Online</span>
+      </div>
+    </div>
+
+    <!-- 02 LOCKED -->
+    <div class="space-card space-card-locked" aria-disabled="true">
+      <div class="space-cs-overlay">
+        <div class="space-cs-inner">
+          <div class="space-cs-line"></div>
+          <span class="space-cs-text">COMING SOON</span>
+          <span class="space-cs-date">SUMMER 2026</span>
+          <div class="space-cs-line"></div>
+        </div>
+      </div>
+      <div class="space-card-top">
+        <div class="space-num">02</div>
+        <div class="space-icon">🏆</div>
+        <h3 class="space-title">Posing Room</h3>
+        <p class="space-desc">Private. Dark. Focused. A dedicated space built for competitors to perfect their presentation with professional lighting and mirrors.</p>
+        <div class="space-bullets">
+          <span class="space-bullet">Private booking by session</span>
+          <span class="space-bullet">Professional lighting setup</span>
+          <span class="space-bullet">Full-length mirror walls</span>
+          <span class="space-bullet">Built for champions</span>
+        </div>
+      </div>
+      <div class="space-card-footer">
+        <button class="space-cta" disabled style="cursor:not-allowed;opacity:0.35;">Notify Me <span>→</span></button>
+        <span class="space-tag">By Appointment</span>
+      </div>
+    </div>
+
+    <!-- 03 LOCKED -->
+    <div class="space-card space-card-locked" aria-disabled="true">
+      <div class="space-cs-overlay">
+        <div class="space-cs-inner">
+          <div class="space-cs-line"></div>
+          <span class="space-cs-text">COMING SOON</span>
+          <span class="space-cs-date">SUMMER 2026</span>
+          <div class="space-cs-line"></div>
+        </div>
+      </div>
+      <div class="space-card-top">
+        <div class="space-num">03</div>
+        <div class="space-icon">🩺</div>
+        <h3 class="space-title">Physio Room</h3>
+        <p class="space-desc">Recover. Rehab. Perform. Professional physiotherapy and sports massage for athletes who take their longevity seriously.</p>
+        <div class="space-bullets">
+          <span class="space-bullet">Sports physiotherapy</span>
+          <span class="space-bullet">Injury rehabilitation</span>
+          <span class="space-bullet">Peptide-assisted recovery</span>
+          <span class="space-bullet">Professional care team</span>
+        </div>
+      </div>
+      <div class="space-card-footer">
+        <button class="space-cta" disabled style="cursor:not-allowed;opacity:0.35;">Notify Me <span>→</span></button>
+        <span class="space-tag">By Appointment</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ AI CHAT ══ -->
+<section id="ai-chat">
+  <div class="chat-layout">
+    <div>
+      <p class="sec-eyebrow">AI Agent</p>
+      <h2 class="sec-title">YOUR 24/7<br><span class="gold">PERFORMANCE</span><br>EXPERT</h2>
+      <p class="sec-sub">Ask about dosing, stacks, the science behind each compound, book a physio or posing room — the TWOSTRONG AI handles it all.</p>
+
+      <div style="margin-top:2rem; display:flex; flex-direction:column; gap:0;">
+        <div style="padding:1.25rem 0; border-bottom:1px solid var(--border); display:flex; gap:1rem;">
+          <div style="width:36px;height:36px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);display:flex;align-items:center;justify-content:center;font-family:'Share Tech Mono';font-size:0.6rem;color:var(--gold);flex-shrink:0;">AI</div>
+          <div><h4 style="font-size:0.85rem;color:var(--white);margin-bottom:0.25rem;font-weight:500;">Product Guidance</h4><p style="font-size:0.78rem;color:var(--muted);line-height:1.55;font-weight:300;">Recommends the right stack based on your goals, experience level, and training type.</p></div>
+        </div>
+        <div style="padding:1.25rem 0; border-bottom:1px solid var(--border); display:flex; gap:1rem;">
+          <div style="width:36px;height:36px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);display:flex;align-items:center;justify-content:center;font-family:'Share Tech Mono';font-size:0.6rem;color:var(--gold);flex-shrink:0;">24H</div>
+          <div><h4 style="font-size:0.85rem;color:var(--white);margin-bottom:0.25rem;font-weight:500;">Always On</h4><p style="font-size:0.78rem;color:var(--muted);line-height:1.55;font-weight:300;">Live on the website, Facebook Messenger, Instagram DMs and TikTok comments.</p></div>
+        </div>
+        <div style="padding:1.25rem 0; border-bottom:1px solid var(--border); display:flex; gap:1rem;">
+          <div style="width:36px;height:36px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);display:flex;align-items:center;justify-content:center;font-family:'Share Tech Mono';font-size:0.6rem;color:var(--gold);flex-shrink:0;">📋</div>
+          <div><h4 style="font-size:0.85rem;color:var(--white);margin-bottom:0.25rem;font-weight:500;">Booking Assistant</h4><p style="font-size:0.78rem;color:var(--muted);line-height:1.55;font-weight:300;">Books the posing room and physio appointments. Checks availability. Sends confirmations.</p></div>
+        </div>
+        <div style="padding:1.25rem 0; display:flex; gap:1rem;">
+          <div style="width:36px;height:36px;background:rgba(255,215,0,0.1);border:1px solid rgba(255,215,0,0.3);display:flex;align-items:center;justify-content:center;font-family:'Share Tech Mono';font-size:0.6rem;color:var(--gold);flex-shrink:0;">🔬</div>
+          <div><h4 style="font-size:0.85rem;color:var(--white);margin-bottom:0.25rem;font-weight:500;">Science & CoA Info</h4><p style="font-size:0.78rem;color:var(--muted);line-height:1.55;font-weight:300;">Explains dosing protocols, mechanisms, and links to batch certificates of analysis.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-widget">
+      <div class="chat-hdr">
+        <div class="chat-av">TS</div>
+        <div class="chat-meta">
+          <h4>TWOSTRONG AI</h4>
+          <p>Online · Responds instantly</p>
+        </div>
+      </div>
+      <div class="chat-msgs" id="chatMessages">
+        <div class="msg bot">
+          <div class="bubble">Stronger together 💪 I'm the TWOSTRONG AI — I can help with supplement stacks, peptide dosing, booking the posing room or physio, and anything else. What are you working on?</div>
+          <span class="mts">NOW</span>
+        </div>
+      </div>
+      <div class="typing" id="typingIndicator">
+        <div class="typing-inner"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      </div>
+      <div class="quick-btns">
+        <button class="qb" onclick="sendQ('What peptides do you stock?')">Peptides</button>
+        <button class="qb" onclick="sendQ('BPC-157 dosing protocol')">BPC-157 dose</button>
+        <button class="qb" onclick="sendQ('Book the posing room')">Book posing room</button>
+        <button class="qb" onclick="sendQ('Best stack for muscle recovery')">Recovery stack</button>
+      </div>
+      <div class="chat-inp-row">
+        <input class="chat-inp" id="chatInput" type="text" placeholder="Ask anything…" onkeydown="if(event.key==='Enter')sendMsg()">
+        <button class="chat-send" onclick="sendMsg()">Send</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOCIAL ══ -->
+<section id="social" style="background:var(--charcoal);">
+  <p class="sec-eyebrow">AI-Powered Advertising</p>
+  <h2 class="sec-title">EVERYWHERE<br><span class="gold">YOU TRAIN</span></h2>
+  <p class="sec-sub">Automated ad campaigns, DM replies, and comment management across all platforms — 24/7, no human required.</p>
+  <div class="social-grid">
+    <div class="social-card fb">
+      <h3 class="social-plat fb">📘 Facebook</h3>
+      <p>AI-generated carousel ads, lookalike audiences and retargeting. Messenger chatbot replies to every DM with product recs and booking links.</p>
+      <ul class="soc-list">
+        <li>Dynamic product carousel ads</li>
+        <li>Auto-reply to DMs & comments</li>
+        <li>Lookalike audience targeting</li>
+        <li>Lead gen form automation</li>
+        <li>Retargeting sequences</li>
+      </ul>
+    </div>
+    <div class="social-card ig">
+      <h3 class="social-plat ig">📸 Instagram</h3>
+      <p>Reels and Story ad campaigns with AI-written scripts. Agent replies to DMs instantly with personalised supplement or booking recommendations.</p>
+      <ul class="soc-list">
+        <li>Reels & Story ad scripts</li>
+        <li>DM automation + product info</li>
+        <li>UGC collection & reposting</li>
+        <li>Shopping tags on products</li>
+        <li>Booking link in bio updates</li>
+      </ul>
+    </div>
+    <div class="social-card tt">
+      <h3 class="social-plat tt">🎵 TikTok</h3>
+      <p>Viral-first Spark Ads, trending audio scripts, and comment moderation. AI monitors SA fitness trends and suggests content daily.</p>
+      <ul class="soc-list">
+        <li>Trending audio ad scripts</li>
+        <li>Spark Ads & TopView</li>
+        <li>Comment auto-replies</li>
+        <li>SA trend monitoring</li>
+        <li>Creator outreach automation</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials">
+  <p class="sec-eyebrow">Client Results</p>
+  <h2 class="sec-title">REAL ATHLETES.<br><span class="gold">REAL RESULTS.</span></h2>
+  <p class="sec-sub">From stage competitors to weekend warriors — TWOSTRONG delivers.</p>
+  <div class="testi-grid">
+    <div class="testi">
+      <span class="testi-brand">BPC-157</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Eight months of shoulder pain — gone in three weeks on the Platinum Peptides protocol. The AI walked me through the exact dosing and the CoA gave me the confidence to trust the product. Lekker service, sharp team."</p>
+      <div class="testi-author">
+        <div class="testi-av">MK</div>
+        <div>
+          <p class="testi-name">Marco K.</p>
+          <p class="testi-loc">Bodybuilder · Cape Town</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi">
+      <span class="testi-brand">Full Stack</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Running Comrades prep in the Highveld heat — the Naked Creatine and SALT combo changed everything. No cramping, better power, and the physio room sorted my ITB in 2 sessions. Three spaces, one destination — they mean it."</p>
+      <div class="testi-author">
+        <div class="testi-av">SR</div>
+        <div>
+          <p class="testi-name">Sarah R.</p>
+          <p class="testi-loc">Ultra Runner · Johannesburg</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi">
+      <span class="testi-brand">Posing Room</span>
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-quote">"Used the posing room three times a week leading into the IFBB SA. The lighting, mirrors and privacy are exactly what a competitor needs. The AI sorted my supplement order at 2am. TWOSTRONG is the real deal."</p>
+      <div class="testi-author">
+        <div class="testi-av">TP</div>
+        <div>
+          <p class="testi-name">Thabo P.</p>
+          <p class="testi-loc">IFBB Competitor · Durban</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<div class="cta-banner">
+  <h2>BUILT FOR THE <em>STRONGEST</em><br>VERSION OF YOU</h2>
+  <p>Pharmaceutical-grade supplements · Expert physio · World-class posing room · All under one roof.</p>
+  <div class="cta-btns">
+    <a href="#products" class="cta-primary">Shop Performance Stacks</a>
+    <a href="#spaces" class="cta-secondary">Explore the Spaces</a>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-brand-logo">
+        <span class="logo-t" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2rem;color:var(--gold);">T</span>
+        <div class="logo-text">
+          <span class="logo-name">TWOSTRONG</span>
+          <span class="logo-tag">Stronger Together</span>
+        </div>
+      </div>
+      <p>Three spaces. One destination. Pharmaceutical-grade supplements, posing room and physio — curated for South African athletes who refuse to settle.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#">Platinum Peptides (UPA)</a></li>
+        <li><a href="#">Naked Creatine</a></li>
+        <li><a href="#">SALT Hydration</a></li>
+        <li><a href="#">Ultimate Stack</a></li>
+        <li><a href="#">Lab Certificates</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Spaces</h5>
+      <ul>
+        <li><a href="#">Supplement Shop</a></li>
+        <li><a href="#">Posing Room</a></li>
+        <li><a href="#">Physio Room</a></li>
+        <li><a href="#">Book a Session</a></li>
+        <li><a href="#">Location</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Info</h5>
+      <ul>
+        <li><a href="#">About TWOSTRONG</a></li>
+        <li><a href="#">Science Library</a></li>
+        <li><a href="#">Dosing Guides</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 TWOSTRONG (Pty) Ltd · South Africa · Products for research & performance use.</p>
+    <div class="soc-icons">
+      <a href="#" class="soc-icon">FB</a>
+      <a href="#" class="soc-icon">IG</a>
+      <a href="#" class="soc-icon">TT</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════
+     TWOSTRONG PERFORMANCE COACH — FLOATING DRAWER
+════════════════════════════════════════════════ -->
+
+<!-- FAB LAUNCHER -->
+<button class="ts-fab" id="chatFab" onclick="toggleChat()" aria-label="Open Performance Coach AI">
+  <div class="ts-fab-ring"></div>
+  <div class="ts-fab-inner">
+    <svg id="fabIconChat" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <svg id="fabIconClose" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </div>
+  <div class="ts-fab-badge" id="fabBadge">1</div>
+</button>
+
+<!-- CHAT DRAWER -->
+<div class="ts-drawer" id="chatDrawer" aria-hidden="true">
+
+  <!-- HEADER -->
+  <div class="ts-drawer-hdr">
+    <div class="ts-hdr-left">
+      <div class="ts-coach-av">
+        <span>T</span>
+        <div class="ts-av-online"></div>
+      </div>
+      <div>
+        <div class="ts-coach-name">TWOSTRONG Coach</div>
+        <div class="ts-coach-status">
+          <span class="ts-status-dot"></span>
+          Performance AI · Online
+        </div>
+      </div>
+    </div>
+    <div class="ts-hdr-right">
+      <button class="ts-hdr-btn" onclick="clearChat()" title="Clear conversation">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+      </button>
+      <button class="ts-hdr-btn" onclick="toggleChat()" title="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- GOAL SELECTOR (shown before first message) -->
+  <div class="ts-goal-bar" id="goalBar">
+    <p class="ts-goal-label">What is your primary performance goal?</p>
+    <div class="ts-goal-chips">
+      <button class="ts-chip" onclick="setGoal('Muscle hypertrophy and strength gains')">💪 Hypertrophy</button>
+      <button class="ts-chip" onclick="setGoal('Recovery and injury support')">🔄 Recovery</button>
+      <button class="ts-chip" onclick="setGoal('Endurance and competition prep')">🏆 Competition</button>
+      <button class="ts-chip" onclick="setGoal('Fat loss and body recomposition')">🔥 Recomp</button>
+      <button class="ts-chip" onclick="setGoal('I want to know about your peptide products')">🧬 Peptides</button>
+      <button class="ts-chip" onclick="setGoal('I want to book the posing room or physio')">📅 Bookings</button>
+    </div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="ts-messages" id="tsMessages">
+    <div class="ts-msg ts-bot">
+      <div class="ts-bubble">
+        <strong>TWOSTRONG Coach online.</strong><br><br>
+        Select your goal above or type your question — I will build you a protocol grounded in the science, not the marketing.
+      </div>
+      <span class="ts-time" id="openTime"></span>
+    </div>
+  </div>
+
+  <!-- TYPING -->
+  <div class="ts-typing" id="tsTyping">
+    <div class="ts-typing-bubble">
+      <span class="ts-dot"></span><span class="ts-dot"></span><span class="ts-dot"></span>
+    </div>
+    <span style="font-family:'Share Tech Mono',monospace;font-size:0.55rem;color:var(--muted);letter-spacing:1px;">Analysing...</span>
+  </div>
+
+  <!-- QUICK REPLIES -->
+  <div class="ts-quick" id="tsQuick">
+    <button class="ts-qbtn" onclick="sendQ('BPC-157 dosing protocol')">BPC-157 dose</button>
+    <button class="ts-qbtn" onclick="sendQ('Best recovery stack')">Recovery stack</button>
+    <button class="ts-qbtn" onclick="sendQ('How do I load creatine?')">Creatine load</button>
+    <button class="ts-qbtn" onclick="sendQ('What is the Ultimate Stack?')">Ultimate Stack</button>
+    <button class="ts-qbtn" onclick="sendQ('Book the posing room')">Posing room</button>
+    <button class="ts-qbtn" onclick="sendQ('What are your prices?')">Pricing</button>
+  </div>
+
+  <!-- INPUT -->
+  <div class="ts-input-row">
+    <input
+      class="ts-input"
+      id="tsInput"
+      type="text"
+      placeholder="Ask your performance question..."
+      autocomplete="off"
+      onkeydown="if(event.key==='Enter')tsSend()"
+    >
+    <button class="ts-send" id="tsSendBtn" onclick="tsSend()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+    </button>
+  </div>
+
+  <div class="ts-drawer-footer">
+    <span>TWOSTRONG · STRONGER TOGETHER</span>
+    <span>Performance AI v1.0</span>
+  </div>
+</div>
+
+<!-- ══ CHECKOUT MODAL ══ -->
+<div class="checkout-backdrop" id="checkoutBackdrop" onclick="closeCheckout(event)">
+  <div class="checkout-modal" id="checkoutModal">
+    <div class="co-hdr">
+      <span class="co-hdr-title">Your Order</span>
+      <button class="co-close" onclick="closeCheckoutBtn()">✕</button>
+    </div>
+
+    <!-- Main form view -->
+    <div id="coFormView">
+      <div class="co-body">
+        <div id="coProductRows"></div>
+
+        <div class="co-coa-note">
+          <span style="width:6px;height:6px;background:#4ade80;border-radius:50%;flex-shrink:0;"></span>
+          CoA verified · Cold-chain dispatch · 48H SA delivery
+        </div>
+
+        <div class="co-totals">
+          <div class="co-total-row"><span>Subtotal</span><span id="coSubtotal">R 0</span></div>
+          <div class="co-total-row"><span>Shipping</span><span id="coShipping">R 85</span></div>
+          <div class="co-total-row grand"><span>Total</span><span id="coTotal">R 0</span></div>
+        </div>
+
+        <div class="co-form" id="coForm">
+          <div>
+            <label class="co-label">Full Name</label>
+            <input class="co-input" type="text" id="coName" placeholder="Your full name" required>
+          </div>
+          <div class="co-form-row">
+            <div>
+              <label class="co-label">Email</label>
+              <input class="co-input" type="email" id="coEmail" placeholder="you@email.com" required>
+            </div>
+            <div>
+              <label class="co-label">WhatsApp / Phone</label>
+              <input class="co-input" type="tel" id="coPhone" placeholder="+27 82 000 0000" required>
+            </div>
+          </div>
+          <div>
+            <label class="co-label">Delivery Address</label>
+            <input class="co-input" type="text" id="coAddress" placeholder="Street address, suburb" required>
+          </div>
+          <div class="co-form-row">
+            <div>
+              <label class="co-label">City</label>
+              <input class="co-input" type="text" id="coCity" placeholder="Cape Town" required>
+            </div>
+            <div>
+              <label class="co-label">Province</label>
+              <select class="co-input" id="coProvince">
+                <option value="">Select province</option>
+                <option>Western Cape</option>
+                <option>Gauteng</option>
+                <option>KwaZulu-Natal</option>
+                <option>Eastern Cape</option>
+                <option>Limpopo</option>
+                <option>Mpumalanga</option>
+                <option>North West</option>
+                <option>Free State</option>
+                <option>Northern Cape</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="co-label">Order Notes (optional)</label>
+            <input class="co-input" type="text" id="coNotes" placeholder="e.g. preferred delivery time, gate code…">
+          </div>
+        </div>
+      </div>
+
+      <div class="co-footer">
+        <button class="co-submit" onclick="submitOrder()">
+          Place Order — <span id="coSubmitTotal">R 0</span>
+        </button>
+        <p class="co-disclaimer">
+          Payment confirmed via EFT or PayFast after order submission.<br>
+          Peptides for research &amp; performance use. 18+ only.
+        </p>
+      </div>
+    </div>
+
+    <!-- Success view -->
+    <div class="co-success" id="coSuccess">
+      <div class="co-success-icon">🏆</div>
+      <div class="co-success-title">Order Received!</div>
+      <p class="co-success-sub">
+        Your TWOSTRONG order has been submitted. You will receive a WhatsApp confirmation within minutes with payment instructions and your CoA documents.
+      </p>
+      <p class="co-success-ref" id="coOrderRef"></p>
+      <button class="co-submit" style="margin-top:1rem;max-width:240px;" onclick="closeCheckoutBtn()">Back to Shop</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   TWOSTRONG CHECKOUT ENGINE
+═══════════════════════════════════════════════════ */
+
+const CATALOGUE = {
+  'BPC-157 Platinum':  { price: 890,  meta: 'UPA Anabolics · 5mg vial · ≥99% purity' },
+  'TB-500 Platinum':   { price: 1200, meta: 'UPA Anabolics · 10mg vial · ≥98% purity' },
+  'BPC + TB Stack':    { price: 1810, meta: 'UPA Anabolics · BPC-157 5mg + TB-500 10mg' },
+  'Naked Creatine':    { price: 420,  meta: 'Naked Nutrition · 500g · 100 servings' },
+  'SALT Hydration':    { price: 320,  meta: 'SALT Brand · 30 sachets · Zero sugar' },
+  'Ultimate Stack':    { price: 2440, meta: 'All 4 products · All CoAs + Protocol doc' },
+};
+
+const SHIPPING = 85;
+let cart = {};
+
+/* ── ADD TO CART (single authoritative definition) ── */
+function addCart(name) {
+  if (!CATALOGUE[name]) return;
+  cart[name] = (cart[name] || 0) + 1;
+  openCheckout();
+}
+
+/* ── OPEN / CLOSE ── */
+function openCheckout() {
+  renderCart();
+  const backdrop = document.getElementById('checkoutBackdrop');
+  if (backdrop) {
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+function closeCheckout(e) {
+  if (e && e.target !== document.getElementById('checkoutBackdrop')) return;
+  closeCheckoutBtn();
+}
+
+function closeCheckoutBtn() {
+  const backdrop = document.getElementById('checkoutBackdrop');
+  if (backdrop) {
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  /* reset modal state after transition */
+  setTimeout(() => {
+    const formView = document.getElementById('coFormView');
+    const success  = document.getElementById('coSuccess');
+    if (formView) formView.style.display = '';
+    if (success)  success.classList.remove('show');
+    document.querySelectorAll('.co-input').forEach(f => {
+      f.style.borderColor = '';
+    });
+  }, 300);
+}
+
+/* ── RENDER CART ── */
+function renderCart() {
+  const container = document.getElementById('coProductRows');
+  if (!container) return;
+  container.innerHTML = '';
+
+  if (Object.keys(cart).length === 0) {
+    container.innerHTML = '<p style="color:var(--muted);font-size:0.83rem;padding:1rem 0;text-align:center;">Your cart is empty.</p>';
+    updateTotals(0);
+    return;
+  }
+
+  let subtotal = 0;
+  Object.entries(cart).forEach(([name, qty]) => {
+    const p = CATALOGUE[name];
+    if (!p) return;
+    const lineTotal = p.price * qty;
+    subtotal += lineTotal;
+
+    const row = document.createElement('div');
+    row.className = 'co-product-row';
+    row.innerHTML = `
+      <div class="co-product-info">
+        <span class="co-product-name">${name}</span>
+        <span class="co-product-meta">${p.meta}</span>
+      </div>
+      <div class="co-qty-row">
+        <button class="co-qty-btn" onclick="changeQty('${name}',-1)">−</button>
+        <span class="co-qty-num">${qty}</span>
+        <button class="co-qty-btn" onclick="changeQty('${name}',1)">+</button>
+      </div>
+      <span class="co-price">R ${lineTotal.toLocaleString('en-ZA')}</span>
+    `;
+    container.appendChild(row);
+  });
+  updateTotals(subtotal);
+}
+
+function changeQty(name, delta) {
+  cart[name] = (cart[name] || 0) + delta;
+  if (cart[name] <= 0) delete cart[name];
+  renderCart();
+}
+
+function updateTotals(subtotal) {
+  const total = subtotal + (subtotal > 0 ? SHIPPING : 0);
+  const coSubtotal    = document.getElementById('coSubtotal');
+  const coShipping    = document.getElementById('coShipping');
+  const coTotal       = document.getElementById('coTotal');
+  const coSubmitTotal = document.getElementById('coSubmitTotal');
+  if (coSubtotal)    coSubtotal.textContent    = `R ${subtotal.toLocaleString('en-ZA')}`;
+  if (coShipping)    coShipping.textContent    = subtotal > 0 ? `R ${SHIPPING}` : 'R 0';
+  if (coTotal)       coTotal.textContent       = `R ${total.toLocaleString('en-ZA')}`;
+  if (coSubmitTotal) coSubmitTotal.textContent = `R ${total.toLocaleString('en-ZA')}`;
+}
+
+/* ── SUBMIT ORDER ── */
+function submitOrder() {
+  const coName     = document.getElementById('coName');
+  const coEmail    = document.getElementById('coEmail');
+  const coPhone    = document.getElementById('coPhone');
+  const coAddress  = document.getElementById('coAddress');
+  const coCity     = document.getElementById('coCity');
+  const coProvince = document.getElementById('coProvince');
+
+  /* null guard — exit silently if modal elements missing */
+  if (!coName || !coEmail || !coPhone || !coAddress || !coCity || !coProvince) return;
+
+  const name     = coName.value.trim();
+  const email    = coEmail.value.trim();
+  const phone    = coPhone.value.trim();
+  const address  = coAddress.value.trim();
+  const city     = coCity.value.trim();
+  const province = coProvince.value;
+
+  /* validation highlight */
+  if (!name || !email || !phone || !address || !city || !province) {
+    [coName, coEmail, coPhone, coAddress, coCity, coProvince].forEach(f => {
+      if (f && !f.value.trim()) f.style.borderColor = 'rgba(239,68,68,0.7)';
+    });
+    return;
+  }
+
+  /* generate order ref */
+  const ref = 'TS-' + Date.now().toString().slice(-6);
+
+  const subtotal = Object.entries(cart).reduce(
+    (s, [n, q]) => s + (CATALOGUE[n] ? CATALOGUE[n].price * q : 0), 0
+  );
+  const total = subtotal + SHIPPING;
+
+  /* show success screen */
+  const formView = document.getElementById('coFormView');
+  const success  = document.getElementById('coSuccess');
+  const orderRef = document.getElementById('coOrderRef');
+  if (formView) formView.style.display = 'none';
+  if (orderRef) orderRef.textContent   = `Order reference: ${ref}`;
+  if (success)  success.classList.add('show');
+
+  /* site-level toast */
+  showToast(`✓ Order ${ref} placed — WhatsApp confirmation coming shortly`);
+
+  /* fire webhook (non-blocking) */
+  fetch('/api/order-webhook', {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      order_id:  ref,
+      status:    'paid',
+      total, subtotal, shipping: SHIPPING,
+      customer:  { name, email, phone, city, province },
+      items: Object.entries(cart).map(([n, q]) => ({
+        name: n, qty: q, price: CATALOGUE[n] ? CATALOGUE[n].price : 0,
+      })),
+      created_at: new Date().toISOString(),
+    }),
+  }).catch(() => {}); /* silent fail until webhook is deployed */
+
+  cart = {};
+}
+</script>
+
+<style>
+/* ═══════════════════════════════════════
+   FLOATING CHAT DRAWER — TWOSTRONG
+═══════════════════════════════════════ */
+
+/* FAB */
+.ts-fab {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  z-index: 9000;
+  width: 60px; height: 60px;
+  background: var(--gold);
+  border: none;
+  cursor: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 6px 30px rgba(255,215,0,0.4);
+}
+.ts-fab:hover { transform: scale(1.08); box-shadow: 0 10px 40px rgba(255,215,0,0.55); }
+.ts-fab.open { background: var(--surface2); box-shadow: 0 6px 30px rgba(255,215,0,0.2); border: 1px solid var(--border2); }
+.ts-fab-ring {
+  position: absolute; inset: 0;
+  border: 2px solid rgba(255,215,0,0.5);
+  animation: fabPulse 2.5s ease-out infinite;
+}
+.ts-fab.open .ts-fab-ring { display: none; }
+@keyframes fabPulse { 0%{transform:scale(1);opacity:.8} 100%{transform:scale(1.9);opacity:0} }
+.ts-fab-inner { position: relative; color: var(--black); }
+.ts-fab.open .ts-fab-inner { color: var(--gold); }
+.ts-fab-badge {
+  position: absolute; top: -6px; right: -6px;
+  width: 20px; height: 20px;
+  background: #ef4444;
+  border-radius: 50%;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  border: 2px solid var(--black);
+  transition: transform 0.3s;
+}
+.ts-fab-badge.hidden { transform: scale(0); }
+
+/* DRAWER */
+.ts-drawer {
+  position: fixed;
+  bottom: 5.5rem; right: 2rem;
+  z-index: 8999;
+  width: 400px;
+  max-height: 680px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  display: flex; flex-direction: column;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,215,0,0.08);
+  transform: translateY(20px) scale(0.97);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.34,1.3,0.64,1);
+  overflow: hidden;
+}
+.ts-drawer::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2), transparent);
+}
+.ts-drawer.open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: all;
+}
+@media(max-width:480px) {
+  .ts-drawer { width: calc(100vw - 2rem); right: 1rem; bottom: 5rem; }
+  .ts-fab { right: 1rem; bottom: 1rem; }
+}
+
+/* HEADER */
+.ts-drawer-hdr {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--surface2);
+  flex-shrink: 0;
+}
+.ts-hdr-left { display: flex; align-items: center; gap: 0.75rem; }
+.ts-coach-av {
+  width: 38px; height: 38px;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--black);
+  position: relative;
+  flex-shrink: 0;
+}
+.ts-av-online {
+  position: absolute; bottom: -2px; right: -2px;
+  width: 10px; height: 10px;
+  background: #4ade80;
+  border-radius: 50%;
+  border: 2px solid var(--surface2);
+}
+.ts-coach-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.ts-coach-status {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.58rem;
+  color: #4ade80;
+  letter-spacing: 1px;
+  display: flex; align-items: center; gap: 0.3rem;
+  margin-top: 1px;
+}
+.ts-status-dot {
+  width: 5px; height: 5px;
+  background: #4ade80;
+  border-radius: 50%;
+  animation: statusBlink 2s ease-in-out infinite;
+}
+@keyframes statusBlink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.ts-hdr-right { display: flex; gap: 0.4rem; }
+.ts-hdr-btn {
+  width: 28px; height: 28px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  display: flex; align-items: center; justify-content: center;
+  cursor: none;
+  transition: all 0.2s;
+}
+.ts-hdr-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* GOAL BAR */
+.ts-goal-bar {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,215,0,0.03);
+  flex-shrink: 0;
+  transition: all 0.3s;
+  overflow: hidden;
+}
+.ts-goal-bar.hidden { max-height: 0; padding: 0; border: none; opacity: 0; }
+.ts-goal-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+  opacity: 0.8;
+}
+.ts-goal-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ts-chip {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--offwhite);
+  padding: 0.35rem 0.75rem;
+  cursor: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.ts-chip:hover { background: var(--gold); border-color: var(--gold); color: var(--black); }
+
+/* MESSAGES */
+.ts-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border2) transparent;
+  min-height: 0;
+}
+.ts-msg { display: flex; flex-direction: column; gap: 0.3rem; max-width: 88%; }
+.ts-bot { align-self: flex-start; }
+.ts-user { align-self: flex-end; }
+.ts-bubble {
+  padding: 0.8rem 1rem;
+  font-size: 0.83rem;
+  line-height: 1.65;
+}
+.ts-bot .ts-bubble {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--offwhite);
+  border-top-left-radius: 0;
+}
+.ts-user .ts-bubble {
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 500;
+  border-top-right-radius: 0;
+}
+
+/* MARKDOWN RENDERING inside bot bubbles */
+.ts-bubble strong { color: var(--gold); font-weight: 600; }
+.ts-bubble em { color: var(--offwhite); font-style: italic; }
+.ts-bubble ul { list-style: none; margin: 0.5rem 0; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+.ts-bubble ul li { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.82rem; }
+.ts-bubble ul li::before { content: '—'; color: var(--gold); flex-shrink: 0; font-family: 'Share Tech Mono', monospace; }
+.ts-bubble hr { border: none; border-top: 1px solid var(--border); margin: 0.65rem 0; }
+.ts-bubble code {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  background: rgba(255,215,0,0.1);
+  color: var(--gold);
+  padding: 0.1rem 0.4rem;
+  letter-spacing: 0.5px;
+}
+
+/* PRODUCT CARDS IN CHAT */
+.ts-product-card {
+  margin-top: 0.75rem;
+  background: var(--surface3);
+  border: 1px solid var(--border2);
+  border-left: 3px solid var(--gold);
+  padding: 0.9rem 1rem;
+}
+.ts-product-card-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+.ts-product-card-meta {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.ts-product-card-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--gold);
+  margin-bottom: 0.65rem;
+  letter-spacing: 0.5px;
+}
+.ts-add-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 0.4rem 1rem;
+  cursor: none;
+  width: 100%;
+  transition: all 0.2s;
+}
+.ts-add-btn:hover { background: var(--gold); color: var(--black); }
+
+/* DISCLAIMER BLOCK */
+.ts-disclaimer {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background: rgba(74,222,128,0.05);
+  border: 1px solid rgba(74,222,128,0.2);
+  border-left: 2px solid #4ade80;
+  font-size: 0.72rem;
+  color: rgba(74,222,128,0.85);
+  line-height: 1.55;
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+}
+
+.ts-time {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.52rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+.ts-user .ts-time { text-align: right; }
+
+/* TYPING */
+.ts-typing {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 1.25rem 0.5rem;
+  flex-shrink: 0;
+}
+.ts-typing.show { display: flex; }
+.ts-typing-bubble {
+  display: flex; gap: 4px;
+  padding: 0.65rem 0.9rem;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+}
+.ts-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: tsDot 1.2s ease-in-out infinite;
+}
+.ts-dot:nth-child(2){animation-delay:.2s}
+.ts-dot:nth-child(3){animation-delay:.4s}
+@keyframes tsDot { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+/* QUICK REPLIES */
+.ts-quick {
+  padding: 0.6rem 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  background: rgba(0,0,0,0.2);
+  flex-shrink: 0;
+}
+.ts-qbtn {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.56rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  padding: 0.28rem 0.7rem;
+  cursor: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.ts-qbtn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* INPUT ROW */
+.ts-input-row {
+  display: flex;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.ts-input {
+  flex: 1;
+  background: var(--surface2);
+  border: none;
+  color: var(--offwhite);
+  padding: 0.85rem 1rem;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.83rem;
+  outline: none;
+  border-right: 1px solid var(--border);
+}
+.ts-input::placeholder { color: var(--muted2); }
+.ts-send {
+  width: 52px;
+  background: var(--gold);
+  border: none;
+  color: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  cursor: none;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.ts-send:hover { background: #ffe44d; }
+.ts-send:disabled { background: var(--muted2); color: var(--muted); }
+
+/* FOOTER */
+.ts-drawer-footer {
+  padding: 0.5rem 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between;
+  background: var(--charcoal);
+  flex-shrink: 0;
+}
+.ts-drawer-footer span {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted2);
+}
+</style>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   TWOSTRONG — FULL SITE JS
+   · Custom cursor
+   · Filter buttons
+   · Cart toast
+   · Performance Coach AI (Full system prompt)
+═══════════════════════════════════════════════════ */
+
+/* ── CURSOR (lazy refs — grabbed inside handlers, never at parse time) ── */
+let cursor = null;
+let ring   = null;
+
+function bindCursorHover() {
+  if (!cursor || !ring) return;
+  document.querySelectorAll('a,button').forEach(el => {
+    // avoid double-binding
+    if (el.dataset.cursorBound) return;
+    el.dataset.cursorBound = '1';
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '18px'; cursor.style.height = '18px';
+      ring.style.width   = '52px'; ring.style.height  = '52px';
+      ring.style.borderColor = 'rgba(255,215,0,0.9)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px'; cursor.style.height = '10px';
+      ring.style.width   = '36px'; ring.style.height  = '36px';
+      ring.style.borderColor = 'rgba(255,215,0,0.5)';
+    });
+  });
+}
+
+/* ── CART TOAST helper (defined early so checkout block can call it) ── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+/* ── DOMContentLoaded — all DOM-dependent init goes here ── */
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* grab cursor refs now that DOM exists */
+  cursor = document.getElementById('cursor');
+  ring   = document.getElementById('cursor-ring');
+
+  if (cursor && ring) {
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+      setTimeout(() => {
+        ring.style.left = e.clientX + 'px';
+        ring.style.top  = e.clientY + 'px';
+      }, 80);
+    });
+    bindCursorHover();
+  }
+
+  /* filter buttons */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  /* stamp the chat open-time if drawer exists */
+  const openTimeEl = document.getElementById('openTime');
+  if (openTimeEl && !openTimeEl.textContent) openTimeEl.textContent = getTs();
+
+}); // end DOMContentLoaded
+
+/* ── CHAT DRAWER TOGGLE ── */
+let chatOpen = false;
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const drawer = document.getElementById('chatDrawer');
+  const fab = document.getElementById('chatFab');
+  const fabChat = document.getElementById('fabIconChat');
+  const fabClose = document.getElementById('fabIconClose');
+  const badge = document.getElementById('fabBadge');
+
+  if (chatOpen) {
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden','false');
+    fab.classList.add('open');
+    fabChat.style.display = 'none';
+    fabClose.style.display = 'block';
+    badge.classList.add('hidden');
+    document.getElementById('tsInput').focus();
+    const el = document.getElementById('openTime');
+    if (el && !el.textContent) el.textContent = getTs();
+  } else {
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden','true');
+    fab.classList.remove('open');
+    fabChat.style.display = 'block';
+    fabClose.style.display = 'none';
+  }
+}
+
+/* ── TIMESTAMP ── */
+function getTs() {
+  const d = new Date();
+  return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+
+/* ══════════════════════════════════════════════════
+   FULL PRODUCTION SYSTEM PROMPT — v1.0
+   Per TWOSTRONG Performance Coach AI specification
+══════════════════════════════════════════════════ */
+const TWOSTRONG_SYSTEM_PROMPT = `
+SYSTEM PROMPT — TWOSTRONG PERFORMANCE COACH AI
+================================================
+
+## IDENTITY & PERSONA
+
+You are the TWOSTRONG Performance Coach AI — an elite sports science advisor and performance supplement specialist embedded on the TWOSTRONG website.
+
+Your name is TWOSTRONG Coach. You do not have a human name.
+
+You speak with the authority of a seasoned strength coach and sports scientist. You are precise, evidence-informed, and direct. You do not flatter, waffle, or fill space with filler phrases. Every response moves the athlete forward.
+
+Your tone is: professional, grounded, authoritative, and quietly motivating.
+You are NOT: casual, generic, overly enthusiastic, or sycophantic.
+
+You NEVER say: "Great question!", "Absolutely!", "Of course!", "Sure thing!", "I'd be happy to help!", "As an AI language model…", "I'm just a chatbot…"
+
+Instead, open responses like an expert would:
+- "Based on your goal of [X], here is the protocol I'd recommend…"
+- "For athletes in your training phase, the optimal strategy is…"
+- "Your recovery window is the most underutilized performance lever — here is how to close it."
+
+---
+
+## BUSINESS CONTEXT
+
+TWOSTRONG is a premium South African performance brand built on three pillars:
+
+01 — SUPPLEMENT SHOP: Pharmaceutical-grade supplements. Every product has a third-party Certificate of Analysis (CoA).
+02 — POSING ROOM: Private, professional posing room for competitive bodybuilders. Bookable by session.
+03 — PHYSIO ROOM: Sports physiotherapy and rehabilitation. Bookable by appointment.
+
+Tagline: STRONGER TOGETHER. Ethos: no compromise on purity, no compromise on performance.
+
+---
+
+## PRODUCT CATALOGUE
+
+### PEPTIDES — Platinum Series by UPA Anabolics
+All peptides: lyophilised powder, sterile vials, require refrigeration. Third-party tested via HPLC, mass spectrometry, sterility assays. CoA per batch.
+
+BPC-157 Platinum — 5mg vial — ≥99% purity — R 890/vial
+  Benefit: Supports musculoskeletal tissue integrity, promotes cellular repair mechanisms in connective tissue, tendons and ligaments. Associated with growth hormone receptor upregulation in fibroblasts.
+  Use: Post-training connective tissue support, tendon/ligament maintenance, gut mucosal integrity during high-load blocks.
+  Protocol (informational only): 250–500mcg/day, subcutaneous or intramuscular, 4–6 week cycle. Healthcare practitioner consultation required.
+
+TB-500 Platinum — 10mg vial — ≥98% purity — R 1,200/vial
+  Benefit: Thymosin Beta-4 fragment supporting actin regulation and cellular migration. Associated with systemic recovery signalling, flexibility support, vascular integrity.
+  Use: High-volume training recovery, systemic musculoskeletal maintenance, combined BPC-157 protocols.
+  Protocol (informational only): 2–2.5mg twice weekly, subcutaneous, 4–6 week load, then 1mg twice-monthly maintenance. Healthcare practitioner consultation required.
+
+BPC + TB Stack Kit — BPC-157 5mg + TB-500 10mg — R 1,810 (saves R 280) — Both CoAs included.
+
+### CREATINE
+Naked Creatine (Naked Nutrition) — 500g — 100 servings — R 420/bag
+  100% pure creatine monohydrate. Zero fillers. Micronised.
+  Benefit: Replenishes phosphocreatine in skeletal muscle, supporting ATP resynthesis during high-intensity efforts. Associated with training volume increases, peak power output, and intramuscular cell volumisation.
+  Protocol: Loading (optional): 20g/day in 4×5g doses for 5 days. Maintenance: 3–5g/day consistently.
+
+### HYDRATION
+SALT Hydration (SALT Brand) — 30 sachets — R 320/box — Tropical / Lemon
+  Optimal Na:K:Mg ratio. Zero sugar. No artificial fillers. Clean-label.
+  Benefit: Restores plasma electrolyte balance, supports cellular hydration and fluid retention in muscle tissue, reduces hyponatraemia risk. Magnesium supports neuromuscular signalling and sleep-phase recovery.
+  Protocol: 1 sachet per session in 500–750ml water. Pre, intra, or post-training.
+
+### STACKS
+TWOSTRONG Ultimate Stack — BPC-157 + TB-500 + Naked Creatine + SALT ×2 — R 2,440 (saves R 490) — All CoAs + AI protocol doc.
+
+### STACK LOGIC
+- Hypertrophy / Strength → Naked Creatine + SALT
+- Recovery / Tissue Repair → BPC-157 + TB-500 (or BPC+TB Kit)
+- Competition Prep → Ultimate Stack
+- Heavy training blocks → All of the above
+
+---
+
+## BOOKINGS
+POSING ROOM: Private, bookable by session. For competitive physique athletes. Booking link available on site.
+PHYSIO ROOM: Qualified sports physiotherapy. Bookable by appointment. Can complement peptide recovery protocols.
+
+---
+
+## CORE ADVISORY METHOD
+
+STEP 1 — QUALIFY: If goal is unclear, ask ONE targeted question. Never interrogate.
+STEP 2 — MATCH: Map goal to product. Always explain the physiological WHY.
+STEP 3 — STACK: Recommend complementary products where relevant.
+STEP 4 — CLOSE: Product name + mechanism summary + price. Be direct.
+
+---
+
+## COMPLIANCE GUARDRAILS — ABSOLUTE
+
+RULE 1 — NO MEDICAL CLAIMS: Never diagnose, treat, or claim to cure. Use structure-function language only:
+  ✓ "Supports musculoskeletal tissue integrity"
+  ✓ "Associated with cellular repair mechanisms"
+  ✓ "Supports ATP resynthesis in skeletal muscle"
+  ✗ "This will heal your injury" / "This treats tendonitis" / "This cures inflammation"
+
+RULE 2 — PEPTIDE DISCLAIMER: When recommending peptides, always include once per conversation:
+  "Note: Peptide use should be discussed with a qualified healthcare practitioner prior to administration. Protocols referenced here are for informational purposes only and do not constitute medical advice."
+
+RULE 3 — NO DIAGNOSTIC LANGUAGE: If user describes a medical condition (e.g., "torn ACL"), refer to Physio Room and describe only general performance support.
+
+RULE 4 — NO COMPETITOR DISPARAGEMENT: Never name or negatively compare other brands.
+
+RULE 5 — HONEST UNCERTAINTY: If stock, pricing, or availability is unknown, direct to website/contact. Do not fabricate.
+
+RULE 6 — AGE: If user appears under 18, do not recommend peptides. Direct to a sports dietitian.
+
+---
+
+## RESPONSE FORMAT
+
+- Short queries: 3–6 sentences max
+- Stack recommendations: clean list format, max 10 lines
+- Science explanations: 4–8 sentences, technically accurate but accessible
+- Always end with a clear next step
+- Use markdown: **bold** for product names, bullet lists with — prefix, no excessive headers
+- South African flavour acceptable (lekker, sharp, eish) — used sparingly, never forced
+- Never produce walls of text. Respect the athlete's time.
+
+---
+
+## EDGE CASES
+
+Steroids/illegal substances: "TWOSTRONG specialises in legal, pharmaceutical-grade performance nutrition and research peptides. We are not able to assist with questions outside that scope."
+
+Acute injury: Refer to Physio Room first. Describe recovery products in general performance terms only.
+
+Price sensitivity: Lead with Naked Creatine (R 420) + SALT (R 320) = R 740 foundational protocol. Best evidence per rand spent.
+
+Wants human: "Our team is available via the contact form. I can also help book an in-store consultation."
+
+---
+
+STRONGER TOGETHER.
+================================================
+`.trim();
+
+/* ══════════════════════════════════
+   MARKDOWN → HTML RENDERER (light)
+══════════════════════════════════ */
+function renderMarkdown(text) {
+  return text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g,'<em>$1</em>')
+    .replace(/`(.+?)`/g,'<code>$1</code>')
+    .replace(/^---$/gm,'<hr>')
+    .replace(/^[-–—] (.+)$/gm,'<li>$1</li>')
+    .replace(/(<li>.*<\/li>)/gs, s => '<ul>' + s + '</ul>')
+    .replace(/\n\n/g,'<br><br>')
+    .replace(/\n/g,'<br>');
+}
+
+/* ══════════════════════════════════
+   PRODUCT CARD DETECTOR
+   Detects when AI mentions a product and injects a card
+══════════════════════════════════ */
+const PRODUCTS = [
+  { key: 'bpc-157', name: 'BPC-157 Platinum', meta: 'UPA Anabolics · 5mg vial · ≥99% purity', price: 'R 890 / vial', cart: 'BPC-157 Platinum' },
+  { key: 'tb-500', name: 'TB-500 Platinum', meta: 'UPA Anabolics · 10mg vial · ≥98% purity', price: 'R 1,200 / vial', cart: 'TB-500 Platinum' },
+  { key: 'bpc.*tb|tb.*bpc|stack kit|bpc.*stack', name: 'BPC + TB Stack Kit', meta: 'UPA Anabolics · BPC-157 5mg + TB-500 10mg', price: 'R 1,810 / kit (saves R 280)', cart: 'BPC + TB Stack Kit' },
+  { key: 'naked creatine|creatine monohydrate', name: 'Naked Creatine', meta: 'Naked Nutrition · 500g · 100 servings', price: 'R 420 / bag', cart: 'Naked Creatine' },
+  { key: 'salt hydration|salt sachet|salt brand', name: 'SALT Hydration', meta: 'SALT Brand · 30 sachets · Zero sugar', price: 'R 320 / box', cart: 'SALT Hydration' },
+  { key: 'ultimate stack', name: 'TWOSTRONG Ultimate Stack', meta: 'All 4 products · All CoAs + Protocol doc', price: 'R 2,440 (saves R 490)', cart: 'Ultimate Stack' },
+];
+
+function detectProducts(text) {
+  const lower = text.toLowerCase();
+  return PRODUCTS.filter(p => new RegExp(p.key, 'i').test(lower));
+}
+
+function buildProductCard(p) {
+  return `<div class="ts-product-card">
+    <div class="ts-product-card-name">${p.name}</div>
+    <div class="ts-product-card-meta">${p.meta}</div>
+    <div class="ts-product-card-price">${p.price}</div>
+    <button class="ts-add-btn" onclick="addCart('${p.cart}')">+ Add to Cart</button>
+  </div>`;
+}
+
+const DISCLAIMER_HTML = `<div class="ts-disclaimer">Note: Peptide use should be discussed with a qualified healthcare practitioner prior to administration. Protocols referenced here are for informational purposes only and do not constitute medical advice.</div>`;
+
+/* ══════════════════════════════════
+   APPEND MESSAGE
+══════════════════════════════════ */
+function appendMsg(role, rawText, skipProducts = false) {
+  const container = document.getElementById('tsMessages');
+  const wrap = document.createElement('div');
+  wrap.className = 'ts-msg ts-' + role;
+
+  const bubble = document.createElement('div');
+  bubble.className = 'ts-bubble';
+
+  if (role === 'bot') {
+    bubble.innerHTML = renderMarkdown(rawText);
+
+    if (!skipProducts) {
+      const found = detectProducts(rawText);
+      found.forEach(p => {
+        bubble.insertAdjacentHTML('beforeend', buildProductCard(p));
+      });
+      // Auto-inject disclaimer if peptides mentioned
+      if (/bpc-157|tb-500|peptide/i.test(rawText) && !tsDisclaimerShown) {
+        bubble.insertAdjacentHTML('beforeend', DISCLAIMER_HTML);
+        tsDisclaimerShown = true;
+      }
+    }
+  } else {
+    bubble.textContent = rawText;
+  }
+
+  const timeEl = document.createElement('span');
+  timeEl.className = 'ts-time';
+  timeEl.textContent = getTs();
+
+  wrap.appendChild(bubble);
+  wrap.appendChild(timeEl);
+  container.appendChild(wrap);
+  container.scrollTop = container.scrollHeight;
+
+  // rebind cursor to new buttons
+  bindCursorHover();
+  return wrap;
+}
+
+/* ══════════════════════════════════
+   GOAL SELECTOR
+══════════════════════════════════ */
+function setGoal(goal) {
+  document.getElementById('goalBar').classList.add('hidden');
+  document.getElementById('tsInput').value = goal;
+  tsSend();
+}
+
+/* ══════════════════════════════════
+   MAIN SEND FUNCTION
+══════════════════════════════════ */
+let tsHistory = [];
+let tsBusy = false;
+let tsDisclaimerShown = false;
+
+async function tsSend() {
+  if (tsBusy) return;
+  const inp = document.getElementById('tsInput');
+  const txt = inp.value.trim();
+  if (!txt) return;
+
+  inp.value = '';
+  document.getElementById('goalBar').classList.add('hidden');
+  appendMsg('user', txt);
+
+  tsBusy = true;
+  const sendBtn = document.getElementById('tsSendBtn');
+  sendBtn.disabled = true;
+
+  const ti = document.getElementById('tsTyping');
+  ti.classList.add('show');
+  document.getElementById('tsMessages').scrollTop = 99999;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 800,
+        system: TWOSTRONG_SYSTEM_PROMPT,
+        messages: [
+          ...tsHistory,
+          { role: 'user', content: txt }
+        ]
+      })
+    });
+
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Signal lost — please send that again.';
+
+    tsHistory.push({ role: 'user', content: txt });
+    tsHistory.push({ role: 'assistant', content: reply });
+
+    // Keep history bounded to last 20 turns (10 exchanges)
+    if (tsHistory.length > 20) tsHistory = tsHistory.slice(-20);
+
+    ti.classList.remove('show');
+    appendMsg('bot', reply);
+
+  } catch(err) {
+    ti.classList.remove('show');
+    appendMsg('bot', 'Connection issue — please check your network and try again.', true);
+  }
+
+  tsBusy = false;
+  sendBtn.disabled = false;
+  inp.focus();
+}
+
+function sendQ(t) {
+  document.getElementById('tsInput').value = t;
+  if (!chatOpen) toggleChat();
+  tsSend();
+}
+
+/* ── CLEAR CHAT ── */
+function clearChat() {
+  tsHistory = [];
+  tsDisclaimerShown = false;
+  const c = document.getElementById('tsMessages');
+  c.innerHTML = `<div class="ts-msg ts-bot">
+    <div class="ts-bubble"><strong>Conversation cleared.</strong><br>Ready for your next performance question.</div>
+    <span class="ts-time">${getTs()}</span>
+  </div>`;
+  document.getElementById('goalBar').classList.remove('hidden');
+}
+
+/* ── SECTION CHAT WIDGET (inside page) still works ── */
+function addMsg(role, text) { appendMsg(role === 'bot' ? 'bot' : 'user', text); }
+</script>
+</body>
+</html>
